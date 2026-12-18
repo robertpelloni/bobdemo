@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+Period and Windows toolchains dominate: fr_public is Visual Studio-era source (build in a Windows VM with a period-appropriate VS where the projects demand it); Crinkler is a Windows VS project; Bonzomatic is modern CMake (GLFW/OpenGL). Nothing here builds on the host directly — VMs only.
+
+## Build order (against the pinned references)
+1. `libs/bonzomatic` first (the modern, verifiable one — CMake). 2. `libs/crinkler` (VS build in the VM). 3. `libs/fr_public` last — component by component (the .theprodukkt/werkkzeug line), accepting that some projects need toolchain archaeology, which gets documented as it is discovered, not smoothed over.
+
+## Entry points
+Bonzomatic: `cmake -S . -B build && cmake --build build`. Crinkler/fr_public: their `.sln`/project files in the VM's Visual Studio.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Every build happens in a disposable VM (old toolchains are a supply-chain risk on a host). 3. Run-what-you-built: a produced intro/demo or a Bonzomatic shader session is executed and screen-captured in the VM — a demo that merely links has not been verified.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
