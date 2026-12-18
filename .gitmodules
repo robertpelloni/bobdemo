@@ -1,0 +1,9 @@
+[submodule "libs/fr_public"]
+	path = libs/fr_public
+	url = https://github.com/farbrausch/fr_public.git
+[submodule "libs/bonzomatic"]
+	path = libs/bonzomatic
+	url = https://github.com/Gargaj/Bonzomatic.git
+[submodule "libs/crinkler"]
+	path = libs/crinkler
+	url = https://github.com/runestubbe/Crinkler.git
